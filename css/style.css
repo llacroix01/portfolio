@@ -95,9 +95,26 @@ p + p { margin-top: 12px; }
 .contact p { color: #c7d0de; }
 footer { text-align: center; font-size: 13px; color: var(--muted); padding: 0 24px 40px; font-family: var(--mono); }
 
+/* Jumeau numérique : photos et difficultés */
+.role-note { padding-left: 14px; border-left: 2px solid var(--navy); }
+.photos, .solved { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.photos img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.photos figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.solved h4 { font-size: 16px; color: var(--navy); }
+.solved p { font-size: 15px; color: #3b4352; margin-top: 6px; }
+.limits { grid-column: 1 / -1; font-size: 15px; color: var(--muted); margin: 0; }
+
+.contact { scroll-margin-top: 80px; }
+
 @media (max-width: 760px) {
-  .nav-links a { display: none; }
-  .featured { grid-template-columns: 1fr; }
+  html { scroll-padding-top: 40px; }
+  .nav-inner { position: relative; flex-wrap: wrap; gap: 8px; padding-block: 12px; }
+  .nav-links { width: 100%; gap: 16px; }
+  .nav-links a { padding-block: 6px; }
+  .nav-links a[href="#about"] { display: none; }
+  .lang-btn { position: absolute; top: 10px; right: 24px; }
+  .featured { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+  .photos, .solved { grid-template-columns: minmax(0, 1fr); }
   .hero-inner { padding: 64px 24px 56px; }
   .contact { padding: 32px; }
 }

@@ -5,8 +5,12 @@ function setLang(fr) {
   document.documentElement.lang = fr ? 'fr' : 'en';
   btn.textContent = fr ? 'EN' : 'FR';
 }
-let initialFr = false;
-try { initialFr = localStorage.getItem('lang') === 'fr'; } catch (e) {}
+// Langue du navigateur par défaut, sauf si le visiteur a déjà choisi
+let initialFr = (navigator.language || '').toLowerCase().startsWith('fr');
+try {
+  const saved = localStorage.getItem('lang');
+  if (saved) initialFr = saved === 'fr';
+} catch (e) {}
 setLang(initialFr);
 btn.addEventListener('click', () => {
   const fr = !document.body.classList.contains('fr');
