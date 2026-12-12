@@ -1,0 +1,51 @@
+# Place this file at .github/workflows/deploy.yml in your repository.
+# Then in GitHub: Settings > Pages > Source = "GitHub Actions".
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that required files exist
+        run: |
+          test -f index.html || (echo "index.html is missing" && exit 1)
+          test -f css/style.css || { echo "css/style.css is missing"; exit 1; }
+          test -f js/script.js || { echo "js/script.js is missing"; exit 1; }
+          test -f docs/CV.pdf || echo "Warning: docs/CV.pdf is missing, the CV button will be broken"
+
+      - name: Prepare site folder
+        run: |
+          mkdir -p _site
+          cp -r index.html css js _site/
+          [ -d docs ] && cp -r docs _site/ || true
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
